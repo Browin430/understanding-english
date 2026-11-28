@@ -38,7 +38,7 @@ func sha256(_ file: URL) throws -> String {
     return hash.finalize().map { String(format: "%02x", $0) }.joined()
 }
 
-func installImage(_ asset: Download, destination: URL, status: @escaping (String) -> Void) throws -> URL {
+func installImage(_ asset: Download, destination: URL, localParts: URL? = nil, status: @escaping (String) -> Void) throws -> URL {
     let fm = FileManager.default
     let final = destination.appendingPathComponent(asset.name)
     if (try? sha256(final)) == asset.sha256 { return final }
@@ -54,10 +54,12 @@ func installImage(_ asset: Download, destination: URL, status: @escaping (String
             try handle.truncate(atOffset: 0)
             for (index, url) in sources.enumerated() {
                 status(sources.count == 1 ? "正在下载完整安装包…" : "正在下载第 \(index + 1) / \(sources.count) 个分卷…")
-                let part = scratch.appendingPathComponent("part")
-                try run("/usr/bin/curl", ["--fail", "--location", "--silent", "--show-error", "--proto", "=https", "--proto-redir", "=https",
-                    "--retry", "2", "--connect-timeout", "20", "--max-time", "1200",
-                    "--max-filesize", String(asset.bytes), "--output", part.path, url.absoluteString])
+                let part = localParts?.appendingPathComponent(url.lastPathComponent) ?? scratch.appendingPathComponent("part")
+                if localParts == nil {
+                    try run("/usr/bin/curl", ["--fail", "--location", "--silent", "--show-error", "--proto", "=https", "--proto-redir", "=https",
+                        "--retry", "2", "--connect-timeout", "20", "--max-time", "1200",
+                        "--max-filesize", String(asset.bytes), "--output", part.path, url.absoluteString])
+                }
                 let reader = try FileHandle(forReadingFrom: part)
                 do {
                     defer { try? reader.close() }
@@ -65,7 +67,7 @@ func installImage(_ asset: Download, destination: URL, status: @escaping (String
                         try handle.write(contentsOf: block)
                     }
                 }
-                try fm.removeItem(at: part)
+                if localParts == nil { try fm.removeItem(at: part) }
             }
             try handle.synchronize()
             status("正在校验安装包…")
@@ -157,10 +159,11 @@ do {
     let config = Bundle.main.url(forResource: "downloads", withExtension: "json")!
     let assets = try JSONDecoder().decode([String: Download].self, from: Data(contentsOf: config))
     guard let asset = assets[arch] else { throw SetupError.unavailable }
-    if CommandLine.arguments.count == 3 && CommandLine.arguments[1] == "--verify-only" {
+    if CommandLine.arguments.count >= 3 && CommandLine.arguments[1] == "--verify-only" {
         let directory = URL(fileURLWithPath: CommandLine.arguments[2], isDirectory: true)
+        let localParts = CommandLine.arguments.count == 4 ? URL(fileURLWithPath: CommandLine.arguments[3], isDirectory: true) : nil
         let giteeOnly = Download(name: asset.name, bytes: asset.bytes, sha256: asset.sha256, mirrors: Array(asset.mirrors.prefix(1)))
-        let result = try installImage(giteeOnly, destination: directory) { print($0) }
+        let result = try installImage(giteeOnly, destination: directory, localParts: localParts) { print($0) }
         print(result.path)
     } else {
         let app = NSApplication.shared
