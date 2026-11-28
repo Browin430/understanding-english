@@ -1,7 +1,6 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { whisperWords } = require('./speech-alignment.cjs');
-const { executable, whisperModel } = require('./native-tools.cjs');
 
 const FRAMES_PER_SECOND = 4;
 
@@ -52,8 +51,8 @@ function captionCues(frames, fps, duration) {
 async function generateLocalSubtitle({ method, video, folder, duration, ffmpeg, whisperFolder, ocrScript, run, progress }) {
   const output = path.join(folder, 'video.en.vtt');
   if (method === 'speech') {
-    const whisper = path.join(whisperFolder, executable('whisper-cli'));
-    const model = path.join(whisperFolder, whisperModel);
+    const whisper = path.join(whisperFolder, 'whisper-cli.exe');
+    const model = path.join(whisperFolder, 'ggml-small.en-q5_1.bin');
     if (!fs.existsSync(whisper) || !fs.existsSync(model)) throw new Error('本地语音模型未安装，请更新 「听懂口语」。');
     const audio = path.join(folder, 'speech.wav');
     const outputPrefix = output.slice(0, -4);
@@ -76,7 +75,7 @@ async function generateLocalSubtitle({ method, video, folder, duration, ffmpeg, 
     }
   }
 
-  if (!ocrScript || !fs.existsSync(ocrScript)) throw new Error('当前系统未安装画面字幕识别组件。');
+  if (process.platform !== 'win32') throw new Error('画面字幕提取需要 Windows。');
   const frames = path.join(folder, 'caption-frames');
   const json = path.join(frames, 'captions.json');
   fs.mkdirSync(frames);
@@ -89,10 +88,7 @@ async function generateLocalSubtitle({ method, video, folder, duration, ffmpeg, 
     ]);
     progress(0, '正在识别画面英文字幕…');
     const powershell = path.join(process.env.SystemRoot || 'C:\\Windows', 'System32', 'WindowsPowerShell', 'v1.0', 'powershell.exe');
-    const windows = process.platform === 'win32';
-    const command = windows ? powershell : ocrScript;
-    const args = windows ? ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', ocrScript, '-Frames', frames, '-Output', json] : [frames, json];
-    await run(command, args, (line) => {
+    await run(powershell, ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', ocrScript, '-Frames', frames, '-Output', json], (line) => {
       const match = /^LINGUALOOP_OCR_PROGRESS=(\d+)$/.exec(line);
       if (match) progress(Number(match[1]), '正在识别画面英文字幕…');
     }).catch((error) => {

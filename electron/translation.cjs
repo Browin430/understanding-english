@@ -1,10 +1,9 @@
 const { spawn } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
-const { executable } = require('./native-tools.cjs');
 
 function createTranslator(directory) {
-  const binary = path.join(directory, executable('lingua-translate'));
+  const binary = path.join(directory, 'lingua-translate.exe');
   const model = path.join(directory, 'en-zh');
   const cache = new Map();
   const ready = () => fs.existsSync(binary) && fs.existsSync(path.join(model, 'model', 'model.bin'));

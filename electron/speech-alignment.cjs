@@ -1,7 +1,6 @@
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
-const { executable, whisperModel } = require('./native-tools.cjs');
 
 const numberWords = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
 
@@ -153,8 +152,8 @@ function applyCueTimings(cues, timings, source = 'speech') {
 }
 
 async function readSpeechWords({ video, ffmpeg, whisperFolder, run, onProgress, range }) {
-  const whisper = path.join(whisperFolder, executable('whisper-cli'));
-  const model = path.join(whisperFolder, whisperModel);
+  const whisper = path.join(whisperFolder, 'whisper-cli.exe');
+  const model = path.join(whisperFolder, 'ggml-small.en-q5_1.bin');
   if (!fs.existsSync(whisper) || !fs.existsSync(model)) throw new Error('本地语音模型未安装。');
   const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'lingualoop-align-'));
   const audio = path.join(temp, 'audio.wav');
