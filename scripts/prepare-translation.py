@@ -39,20 +39,24 @@ def model_archive():
 
 
 def main():
-    stamp = DESTINATION / "build.sha256"
+    windows = sys.platform == "win32"
+    destination = DESTINATION if windows else ROOT / "resources" / "bin" / ("darwin-" + sys.argv[1]) / "translation"
+    executable = "lingua-translate.exe" if windows else "lingua-translate"
+    stamp = destination / "build.sha256"
     fingerprint = hashlib.sha256(WORKER.read_bytes() + Path(__file__).read_bytes()).hexdigest()
     if (stamp.is_file() and stamp.read_text() == fingerprint and
-            (DESTINATION / "lingua-translate.exe").is_file() and
-            (DESTINATION / "en-zh" / "model" / "model.bin").is_file()):
+            (destination / executable).is_file() and
+            (destination / "en-zh" / "model" / "model.bin").is_file()):
         return
     archive = model_archive()
-    environment = CACHE / "translator-env"
-    python = environment / "Scripts" / "python.exe"
+    name = "translator" if windows else f"translator-darwin-{sys.argv[1]}"
+    environment = CACHE / f"{name}-env"
+    python = environment / ("Scripts/python.exe" if windows else "bin/python")
     if not python.is_file():
         venv.create(environment, with_pip=True)
     subprocess.run([python, "-m", "pip", "install", "--disable-pip-version-check",
                     "--only-binary=:all:", *DEPENDENCIES], check=True)
-    build = CACHE / "translator-build"
+    build = CACHE / f"{name}-build"
     build.mkdir(parents=True, exist_ok=True)
     subprocess.run([
         python, "-m", "PyInstaller", "--noconfirm", "--onedir", "--name", "lingua-translate",
@@ -60,18 +64,18 @@ def main():
         "--copy-metadata", "sentencepiece", "--copy-metadata", "numpy",
         "--distpath", build / "dist", "--workpath", build / "work", "--specpath", build, WORKER,
     ], check=True)
-    shutil.copytree(build / "dist" / "lingua-translate", DESTINATION, dirs_exist_ok=True)
+    shutil.copytree(build / "dist" / "lingua-translate", destination, dirs_exist_ok=True, symlinks=True)
     with ZipFile(archive) as model:
         for name in ("model/model.bin", "model/config.json", "model/shared_vocabulary.json",
                      "sentencepiece.model", "README.md", "metadata.json"):
-            destination = DESTINATION / "en-zh" / name
-            destination.parent.mkdir(parents=True, exist_ok=True)
-            with model.open("translate-en_zh-1_9/" + name) as source, destination.open("wb") as target:
+            item = destination / "en-zh" / name
+            item.parent.mkdir(parents=True, exist_ok=True)
+            with model.open("translate-en_zh-1_9/" + name) as source, item.open("wb") as target:
                 shutil.copyfileobj(source, target)
     stamp.write_text(fingerprint)
 
 
 if __name__ == "__main__":
-    if sys.platform != "win32":
-        raise SystemExit("The LinguaLoop Windows translator must be built on Windows.")
+    if sys.platform != "win32" and (sys.platform != "darwin" or sys.argv[1:] not in (["arm64"], ["x64"])):
+        raise SystemExit("On macOS specify the target: arm64 or x64.")
     main()

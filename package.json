@@ -12,11 +12,13 @@
     "prepare:translation": "python scripts/prepare-translation.py",
     "dev": "concurrently -k \"npm:dev:renderer\" \"npm:dev:electron\"",
     "dev:renderer": "vite --host 127.0.0.1",
-    "dev:electron": "wait-on tcp:5173 && cross-env VITE_DEV_SERVER_URL=http://127.0.0.1:5173 node_modules/electron/dist/electron.exe .",
+    "dev:electron": "wait-on tcp:5173 && cross-env VITE_DEV_SERVER_URL=http://127.0.0.1:5173 electron .",
     "check": "tsc --noEmit && vitest run",
     "build:renderer": "vite build",
     "pack": "npm run prepare:whisper && npm run prepare:translation && npm run check && npm run build:renderer && electron-builder --dir",
-    "dist": "npm run prepare:whisper && npm run prepare:translation && npm run check && npm run build:renderer && electron-builder --win nsis"
+    "dist": "npm run prepare:whisper && npm run prepare:translation && npm run check && npm run build:renderer && electron-builder --win nsis",
+    "prepare:mac": "python3 scripts/prepare-macos.py",
+    "dist:mac": "npm run prepare:mac && npm run check && npm run build:renderer && electron-builder --mac dmg --publish never"
   },
   "dependencies": {
     "lucide-react": "^0.544.0",
@@ -55,13 +57,6 @@
     ],
     "extraResources": [
       {
-        "from": "resources/bin",
-        "to": "bin",
-        "filter": [
-          "**/*"
-        ]
-      },
-      {
         "from": "resources/licenses",
         "to": "licenses"
       },
@@ -76,11 +71,23 @@
     ],
     "win": {
       "icon": "resources/icons/listen-english.ico",
+      "extraResources": [{ "from": "resources/bin", "to": "bin", "filter": ["**/*", "!darwin-*/**"] }],
       "target": [
         "nsis"
       ],
       "executableName": "LinguaLoop"
     },
+    "mac": {
+      "icon": "resources/icons/listen-english.icns",
+      "identity": "-",
+      "notarize": false,
+      "hardenedRuntime": false,
+      "minimumSystemVersion": "13.0.0",
+      "category": "public.app-category.education",
+      "artifactName": "LinguaLoop-${version}-mac-${arch}.dmg",
+      "extraResources": [{ "from": "resources/bin/darwin-${arch}", "to": "bin" }]
+    },
+    "dmg": { "format": "UDZO" },
     "nsis": {
       "installerIcon": "resources/icons/listen-english.ico",
       "uninstallerIcon": "resources/icons/listen-english.ico",

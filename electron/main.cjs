@@ -13,8 +13,10 @@ const { createTranslator } = require('./translation.cjs');
 const { createCollection } = require('./collection.cjs');
 const { AI_PROVIDER, describeAiConfig, requestDeepSeek } = require('./ai-config.cjs');
 const { migrateLibrary } = require('./library-migration.cjs');
+const { executable, resourceBin, whisperModel } = require('./native-tools.cjs');
 const APP_NAME = '听懂口语';
 const RESOURCE_ROOT = app.isPackaged ? process.resourcesPath : path.join(__dirname, '..', 'resources');
+const BIN_ROOT = resourceBin(RESOURCE_ROOT, { packaged: app.isPackaged });
 const APP_ICON = path.join(RESOURCE_ROOT, 'icons', 'listen-english.png');
 const SAMPLE_LESSON_ID = 'sample-prison-survival';
 const SAMPLE_VIDEO_ID = 'BV11yyUzkEpy';
@@ -28,7 +30,7 @@ if (!app.commandLine.hasSwitch('user-data-dir')) {
 if (process.platform === 'win32') app.setAppUserModelId('com.lingualoop.desktop');
 const primaryInstance = app.requestSingleInstanceLock();
 if (!primaryInstance) app.quit();
-const localTranslator = createTranslator(path.join(RESOURCE_ROOT, 'bin', 'translation'));
+const localTranslator = createTranslator(path.join(BIN_ROOT, 'translation'));
 protocol.registerSchemesAsPrivileged([
   {
     scheme: 'lingualoop-media',
@@ -50,13 +52,9 @@ let libraryOperations = 0;
 let collection;
 
 function getYtDlpPath() {
-  const candidates = app.isPackaged
-    ? [path.join(process.resourcesPath, 'bin', 'yt-dlp.exe')]
-    : [path.join(__dirname, '..', 'resources', 'bin', 'yt-dlp.exe')];
-  for (const candidate of candidates) {
-    if (fs.existsSync(candidate)) return candidate;
-  }
-  return process.platform === 'win32' ? 'yt-dlp.exe' : 'yt-dlp';
+  const name = executable('yt-dlp');
+  const bundled = path.join(BIN_ROOT, name);
+  return fs.existsSync(bundled) ? bundled : name;
 }
 
 function hasFfmpeg() {
@@ -64,19 +62,25 @@ function hasFfmpeg() {
 }
 
 function getFfmpegPath() {
-  const bundled = app.isPackaged
-    ? path.join(process.resourcesPath, 'bin', 'ffmpeg.exe')
-    : path.join(__dirname, '..', 'resources', 'bin', 'ffmpeg.exe');
+  const bundled = path.join(BIN_ROOT, executable('ffmpeg'));
   return fs.existsSync(bundled) ? bundled : 'ffmpeg';
 }
 
 function whisperFolder() {
-  return path.join(path.dirname(getFfmpegPath()), 'whisper');
+  return path.join(BIN_ROOT, 'whisper');
 }
 
 function hasSpeechModel() {
   const folder = whisperFolder();
-  return fs.existsSync(path.join(folder, 'whisper-cli.exe')) && fs.existsSync(path.join(folder, 'ggml-small.en-q5_1.bin'));
+  return fs.existsSync(path.join(folder, executable('whisper-cli'))) && fs.existsSync(path.join(folder, whisperModel));
+}
+
+function ocrTool() {
+  if (process.platform === 'darwin') return path.join(BIN_ROOT, 'caption-ocr');
+  if (process.platform !== 'win32') return null;
+  return app.isPackaged
+    ? path.join(process.resourcesPath, 'app.asar.unpacked', 'electron', 'read-caption-frames.ps1')
+    : path.join(__dirname, 'read-caption-frames.ps1');
 }
 
 function libraryRoot() {
@@ -511,7 +515,7 @@ function capabilities() {
     ytDlpVersion: ytDlp.status === 0 ? String(ytDlp.stdout || '').trim() : '',
     ffmpegAvailable,
     translationAvailable: localTranslator.ready(),
-    ocrAvailable: ffmpegAvailable && process.platform === 'win32',
+    ocrAvailable: ffmpegAvailable && Boolean(ocrTool() && fs.existsSync(ocrTool())),
     speechAvailable: ffmpegAvailable && hasSpeechModel(),
     libraryFolder,
     libraryAvailable: fs.existsSync(libraryFolder),
@@ -1108,20 +1112,18 @@ async function downloadVideo(event, { id, title, duration: sourceDuration, sourc
     if (!videoFile) throw new Error('没有找到可播放的视频文件。');
     let duration = Number(sourceDuration) || 0;
     if (localVideo) {
-      const probe = path.isAbsolute(ffmpegBinary) ? path.join(path.dirname(ffmpegBinary), 'ffprobe.exe') : 'ffprobe';
+      const probe = path.isAbsolute(ffmpegBinary) ? path.join(path.dirname(ffmpegBinary), executable('ffprobe')) : 'ffprobe';
       const result = await runProcess(probe, ['-v', 'error', '-show_entries', 'format=duration', '-of', 'default=nk=1:nw=1', videoFile])
         .catch(() => null);
       duration = Number(result?.stdout.trim()) || 0;
     }
     let timings = [];
     if (!segments) {
-      const ocrScript = app.isPackaged
-        ? path.join(process.resourcesPath, 'app.asar.unpacked', 'electron', 'read-caption-frames.ps1')
-        : path.join(__dirname, 'read-caption-frames.ps1');
+      const ocrScript = ocrTool();
       const output = path.join(folder, 'video.en.vtt');
       const methods = [];
       if (hasSpeechModel()) methods.push('speech');
-      if (process.platform === 'win32') methods.push('ocr');
+      if (ocrScript && fs.existsSync(ocrScript)) methods.push('ocr');
       let lastError;
       for (const candidate of methods) {
         try {
