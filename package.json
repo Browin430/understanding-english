@@ -6,7 +6,7 @@
   "description": "A desktop listening and dictation trainer powered by real-world videos.",
   "main": "electron/main.cjs",
   "author": "LinguaLoop",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "scripts": {
     "prepare:whisper": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/prepare-whisper.ps1",
     "prepare:translation": "python scripts/prepare-translation.py",

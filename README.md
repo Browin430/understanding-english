@@ -9,8 +9,9 @@
 <p align="center">Windows 桌面应用 · 免费无广告 · 学习数据保存在本机</p>
 
 <p align="center">
-  <strong><a href="https://github.com/Browin430/-/releases/download/v0.5.19/LinguaLoop-Setup-0.5.19.exe">下载 Windows 64 位安装包</a></strong> ·
-  <a href="https://github.com/Browin430/-/releases/tag/v0.5.19">v0.5.19 发行说明</a>
+  <strong><a href="https://gitee.com/browin430/understanding-english/releases/download/v0.5.19/LinguaLoop-Setup-Gitee.exe">国内下载（Gitee）</a></strong> ·
+  <strong><a href="https://github.com/Browin430/-/releases/download/v0.5.19/LinguaLoop-Setup-0.5.19.exe">完整安装包（GitHub）</a></strong> ·
+  <a href="https://gitee.com/browin430/understanding-english/releases/tag/v0.5.19">v0.5.19 发行说明</a>
 </p>
 
 <p align="center">
@@ -28,7 +29,7 @@
 
 ## 🚀 快速开始
 
-1. **安装听懂口语。** 点击上方的 Windows 安装包，下载后双击 `.exe`，按提示完成安装。也可以[从源码运行](#-源码与构建)。
+1. **安装听懂口语。** Windows 64 位用户可双击 Gitee 安装助手，等待它自动下载安装包（约 593 MB），或下载 GitHub 的完整安装包后双击 `.exe`。也可以[从源码运行](#-源码与构建)。
 2. **先试练一课。** 首页的《监狱生存挑战，每待一天给你1万美金》已随应用提供，开箱即可离线练习。
 3. **换成自己喜欢的材料。** 在应用里用手机 B 站扫码登录，再粘贴视频链接。也可以选择「导入本地视频」并生成英文字幕。
 4. **听一句，写一句。** 句末自动暂停。听漏了就重听，写完后检查。想记住一句话，点练习区右上角的星标。
@@ -101,6 +102,8 @@
 ## 🛠 源码与构建
 
 环境为 Windows、Node.js 24 和 npm。打包或准备翻译模型也需要 Python 3.12。桌面应用基于 Electron、React 和 TypeScript。
+
+项目自有源码采用 [MIT 许可证](LICENSE)。第三方依赖、模型及示例视频和图片遵循各自的许可与权利归属。[Gitee 源码仓库](https://gitee.com/browin430/understanding-english) · [GitHub 源码仓库](https://github.com/Browin430/-)
 
 ```powershell
 git clone https://github.com/Browin430/-.git lingualoop
