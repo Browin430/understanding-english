@@ -13,6 +13,8 @@ CACHE = ROOT / ".cache"
 DESTINATION = ROOT / "resources" / "bin" / "translation"
 WORKER = Path(__file__).with_name("lingua-translate.py")
 MODEL_URL = "https://argos-net.com/v1/translate-en_zh-1_9.argosmodel"
+MODEL_MIRROR = ("https://huggingface.co/TiberiuCristianLeon/Argostranslate/resolve/"
+                "0ef3207d6d277935db52fdb7a77334026a7b1f9c/translate-en_zh-1_9.argosmodel?download=1")
 MODEL_HASH = "433e7c4f034d87fbe2353161e05f18646d7999452f801a4e1f0378522b9850ab"
 DEPENDENCIES = ("ctranslate2==4.7.2", "sentencepiece==0.2.1", "pyinstaller==6.17.0")
 
@@ -30,12 +32,21 @@ def model_archive():
         return archive
     archive.parent.mkdir(parents=True, exist_ok=True)
     temporary = archive.with_suffix(".download")
-    with urllib.request.urlopen(MODEL_URL, timeout=35) as source, temporary.open("wb") as target:
-        shutil.copyfileobj(source, target)
-    if not check_hash(temporary):
-        raise ValueError("Translation model checksum verification failed.")
-    temporary.replace(archive)
-    return archive
+    sources = (MODEL_MIRROR, MODEL_URL) if sys.platform == "darwin" else (MODEL_URL, MODEL_MIRROR)
+    error = None
+    for url in sources:
+        try:
+            with urllib.request.urlopen(url, timeout=45) as source, temporary.open("wb") as target:
+                shutil.copyfileobj(source, target)
+            if not check_hash(temporary):
+                raise ValueError("Translation model checksum verification failed.")
+            temporary.replace(archive)
+            return archive
+        except (OSError, ValueError) as failure:
+            error = failure
+        finally:
+            temporary.unlink(missing_ok=True)
+    raise RuntimeError("Unable to download the verified English–Chinese translation model.") from error
 
 
 def main():
