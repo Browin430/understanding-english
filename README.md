@@ -106,7 +106,7 @@
 项目自有源码采用 [MIT 许可证](LICENSE)。第三方依赖、模型及示例视频和图片遵循各自的许可与权利归属。[Gitee 源码仓库](https://gitee.com/browin430/understanding-english) · [GitHub 源码仓库](https://github.com/Browin430/-)
 
 ```powershell
-git clone https://github.com/Browin430/-.git lingualoop
+git clone https://gitee.com/browin430/understanding-english.git lingualoop
 Set-Location lingualoop
 npm ci
 npm run check
@@ -142,10 +142,10 @@ npm run dist
 
 ## 🎬 演示视频
 
-[![点击观看《听懂口语》演示视频](docs/images/demo-poster.jpg)](https://raw.githubusercontent.com/Browin430/-/main/docs/media/lingualoop-demo.mp4)
+[![点击观看《听懂口语》演示视频](docs/images/demo-poster.jpg)](https://gitee.com/browin430/understanding-english/releases/download/v0.5.19/lingualoop-demo.mp4)
 
 **1 分 14 秒 · 1080p** · 从导入完整视频，到逐句听写、重听、收藏和手机复习。
 
-[打开或下载 MP4](https://raw.githubusercontent.com/Browin430/-/main/docs/media/lingualoop-demo.mp4) · [在 GitHub 查看视频文件](docs/media/lingualoop-demo.mp4)
+[Gitee 下载 MP4](https://gitee.com/browin430/understanding-english/releases/download/v0.5.19/lingualoop-demo.mp4) · [GitHub 打开或下载 MP4](https://raw.githubusercontent.com/Browin430/-/main/docs/media/lingualoop-demo.mp4)
 
 配乐为 Kevin MacLeod 的《Life of Riley》，已节选和混音。[配乐来源](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400054) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
