@@ -9,7 +9,8 @@
 <p align="center">Windows 与 macOS 桌面应用 · 免费无广告 · 学习数据保存在本机</p>
 
 <p align="center">
-  <strong><a href="#安装包下载">下载 Windows 或 macOS 安装包</a></strong>
+  <strong><a href="https://gitee.com/browin430/understanding-english/releases/download/v0.5.19/LinguaLoop-Setup-Gitee.exe">⬇ 下载 Windows 版</a></strong> ·
+  <strong><a href="https://gitee.com/browin430/understanding-english/releases/download/v0.5.19-mac/LinguaLoop-Setup-Gitee-mac.dmg">⬇ 下载 Mac M 芯片版</a></strong>
 </p>
 
 <p align="center">
@@ -24,11 +25,10 @@
 | 系统 | Gitee | GitHub 完整安装包 |
 | --- | --- | --- |
 | **Windows 64 位** | [Windows 安装助手](https://gitee.com/browin430/understanding-english/releases/download/v0.5.19/LinguaLoop-Setup-Gitee.exe) | [Windows `.exe`](https://github.com/Browin430/-/releases/download/v0.5.19/LinguaLoop-Setup-0.5.19.exe) |
-| **macOS 13+ · Apple 芯片（M 系列）** | [macOS 安装助手](https://gitee.com/browin430/understanding-english/releases/download/v0.5.19-mac/LinguaLoop-Setup-Gitee-mac.dmg) | [Apple Silicon `.dmg`](https://github.com/Browin430/-/releases/download/v0.5.19-mac/LinguaLoop-0.5.19-mac-arm64.dmg) |
-| **macOS 13+ · Intel 芯片** | [macOS 安装助手](https://gitee.com/browin430/understanding-english/releases/download/v0.5.19-mac/LinguaLoop-Setup-Gitee-mac.dmg) | [Intel `.dmg`](https://github.com/Browin430/-/releases/download/v0.5.19-mac/LinguaLoop-0.5.19-mac-x64.dmg) |
+| **macOS 13+ · Apple M 系列芯片** | [Mac 安装助手 `.dmg`](https://gitee.com/browin430/understanding-english/releases/download/v0.5.19-mac/LinguaLoop-Setup-Gitee-mac.dmg) | [Mac M 芯片完整 `.dmg`](https://github.com/Browin430/-/releases/download/v0.5.19-mac/LinguaLoop-0.5.19-mac-arm64.dmg) |
 
 - **Windows** · 下载后双击 `.exe`。Gitee 助手会从 Gitee 下载并校验完整安装包。
-- **Mac** · 打开 `.dmg`，把「听懂口语」拖到「应用程序」。可在苹果菜单的「关于本机」确认是 Apple 芯片还是 Intel。Gitee 助手会自动识别芯片，从 Gitee 下载分卷并校验完整 `.dmg`。也可直接下载 GitHub 的完整包。[Gitee 下载专区](https://gitee.com/browin430/understanding-english-downloads)
+- **Mac M 芯片** · 点击链接直接下载。用 Gitee 时，打开下载的 `.dmg`，双击「安装听懂口语」，再点「下载并打开安装包」。用 GitHub 时，直接打开下载的完整 `.dmg`。最后把「听懂口语」拖到「应用程序」。[Gitee 下载专区](https://gitee.com/browin430/understanding-english-downloads)
 - Mac 安装包目前尚未完成 Apple 公证。首次打开若出现验证提示，请先核对下载来源和发行页校验值，再按 [Apple 官方说明](https://support.apple.com/zh-cn/102445)操作。[Windows 发行说明](https://gitee.com/browin430/understanding-english/releases/tag/v0.5.19) · [macOS 发行说明](https://gitee.com/browin430/understanding-english/releases/tag/v0.5.19-mac)
 
 <a href="docs/images/dictation.jpg">
@@ -151,7 +151,7 @@ npm run dist
 <details>
 <summary><strong>构建 macOS 安装包</strong></summary>
 
-在对应芯片的 Mac 上准备 Python 3.12、CMake 和 Xcode 命令行工具，运行 `npm ci` 后执行 `npm run dist:mac`。构建会准备本机转写、翻译和字幕识别组件，再生成 `release/` 目录内的 `.dmg`。GitHub Actions 分别在 Apple Silicon 和 Intel 环境中构建与验证。
+在 Apple M 系列芯片的 Mac 上准备 Python 3.12、CMake 和 Xcode 命令行工具，运行 `npm ci` 后执行 `npm run dist:mac`。构建会准备本机转写、翻译和字幕识别组件，再生成 `release/` 目录内的 ARM64 `.dmg`。
 
 </details>
 
