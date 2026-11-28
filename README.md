@@ -6,12 +6,10 @@
 
 <p align="center"><strong>把你爱看的英文视频，变成一节可以反复练的听力课。</strong></p>
 
-<p align="center">Windows 桌面应用 · 免费无广告 · 学习数据保存在本机</p>
+<p align="center">Windows 与 macOS 桌面应用 · 免费无广告 · 学习数据保存在本机</p>
 
 <p align="center">
-  <strong><a href="https://gitee.com/browin430/understanding-english/releases/download/v0.5.19/LinguaLoop-Setup-Gitee.exe">国内下载（Gitee）</a></strong> ·
-  <strong><a href="https://github.com/Browin430/-/releases/download/v0.5.19/LinguaLoop-Setup-0.5.19.exe">完整安装包（GitHub）</a></strong> ·
-  <a href="https://gitee.com/browin430/understanding-english/releases/tag/v0.5.19">v0.5.19 发行说明</a>
+  <strong><a href="#安装包下载">下载 Windows 或 macOS 安装包</a></strong>
 </p>
 
 <p align="center">
@@ -21,6 +19,18 @@
   <a href="#-演示视频">演示视频</a>
 </p>
 
+## 安装包下载
+
+| 系统 | Gitee | GitHub 完整安装包 |
+| --- | --- | --- |
+| **Windows 64 位** | [Windows 安装助手](https://gitee.com/browin430/understanding-english/releases/download/v0.5.19/LinguaLoop-Setup-Gitee.exe) | [Windows `.exe`](https://github.com/Browin430/-/releases/download/v0.5.19/LinguaLoop-Setup-0.5.19.exe) |
+| **macOS 13+ · Apple 芯片（M 系列）** | [macOS 安装助手](https://gitee.com/browin430/understanding-english/releases/download/v0.5.19-mac/LinguaLoop-Setup-Gitee-mac.dmg) | [Apple Silicon `.dmg`](https://github.com/Browin430/-/releases/download/v0.5.19-mac/LinguaLoop-0.5.19-mac-arm64.dmg) |
+| **macOS 13+ · Intel 芯片** | [macOS 安装助手](https://gitee.com/browin430/understanding-english/releases/download/v0.5.19-mac/LinguaLoop-Setup-Gitee-mac.dmg) | [Intel `.dmg`](https://github.com/Browin430/-/releases/download/v0.5.19-mac/LinguaLoop-0.5.19-mac-x64.dmg) |
+
+- **Windows** · 下载后双击 `.exe`。Gitee 助手会从 Gitee 下载并校验完整安装包。
+- **Mac** · 打开 `.dmg`，把「听懂口语」拖到「应用程序」。可在苹果菜单的「关于本机」确认是 Apple 芯片还是 Intel。Gitee 助手会自动识别芯片，从 Gitee 下载分卷并校验完整 `.dmg`。也可直接下载 GitHub 的完整包。[Gitee 下载专区](https://gitee.com/browin430/understanding-english-downloads)
+- Mac 安装包目前尚未完成 Apple 公证。首次打开若出现验证提示，请先核对下载来源和发行页校验值，再按 [Apple 官方说明](https://support.apple.com/zh-cn/102445)操作。[Windows 发行说明](https://gitee.com/browin430/understanding-english/releases/tag/v0.5.19) · [macOS 发行说明](https://gitee.com/browin430/understanding-english/releases/tag/v0.5.19-mac)
+
 <a href="docs/images/dictation.jpg">
   <img src="docs/images/dictation.jpg" width="100%" alt="听懂口语的完整练习界面，左边是视频，右边是听写框、正确答案和中文释义">
 </a>
@@ -29,7 +39,7 @@
 
 ## 🚀 快速开始
 
-1. **安装听懂口语。** Windows 64 位用户可双击 Gitee 安装助手，等待它自动下载安装包（约 593 MB），或下载 GitHub 的完整安装包后双击 `.exe`。也可以[从源码运行](#-源码与构建)。
+1. **安装听懂口语。** 在[安装包下载](#安装包下载)选择适合自己系统的安装包。也可以[从源码运行](#-源码与构建)。
 2. **先试练一课。** 首页的《监狱生存挑战，每待一天给你1万美金》已随应用提供，开箱即可离线练习。
 3. **换成自己喜欢的材料。** 在应用里用手机 B 站扫码登录，再粘贴视频链接。也可以选择「导入本地视频」并生成英文字幕。
 4. **听一句，写一句。** 句末自动暂停。听漏了就重听，写完后检查。想记住一句话，点练习区右上角的星标。
@@ -97,11 +107,11 @@
 
 ## 🔒 数据与隐私
 
-课程、收藏、学习统计和个人设置保存在这台电脑上。默认应用数据目录为 `%APPDATA%\lingualoop`，课程可搬到自选位置。应用无需注册项目账号，也没有自建学习数据服务器。B 站导入和 DeepSeek 助教会连接各自的服务，使用助教时会发送问题及相关上下文。DeepSeek 密钥经系统加密保存在本机。[本地数据与统计规则](docs/local-data.md)
+课程、收藏、学习统计和个人设置保存在这台电脑上。默认应用数据目录为 Windows 的 `%APPDATA%\lingualoop` 或 macOS 的 `~/Library/Application Support/lingualoop`，课程可搬到自选位置。应用无需注册项目账号，也没有自建学习数据服务器。B 站导入和 DeepSeek 助教会连接各自的服务，使用助教时会发送问题及相关上下文。DeepSeek 密钥经系统加密保存在本机。[本地数据与统计规则](docs/local-data.md)
 
 ## 🛠 源码与构建
 
-环境为 Windows、Node.js 24 和 npm。打包或准备翻译模型也需要 Python 3.12。桌面应用基于 Electron、React 和 TypeScript。
+环境为 Windows 或 macOS、Node.js 24 和 npm。打包或准备翻译模型也需要 Python 3.12。桌面应用基于 Electron、React 和 TypeScript。
 
 项目自有源码采用 [MIT 许可证](LICENSE)。第三方依赖、模型及示例视频和图片遵循各自的许可与权利归属。[Gitee 源码仓库](https://gitee.com/browin430/understanding-english) · [GitHub 源码仓库](https://github.com/Browin430/-)
 
@@ -135,6 +145,13 @@ npm run dist
 | scripts/ | 离线转写与翻译资源准备 |
 | resources/sample-lesson/ | 随应用提供的离线示例课程 |
 | docs/ | 功能说明、实机截图和演示视频 |
+
+</details>
+
+<details>
+<summary><strong>构建 macOS 安装包</strong></summary>
+
+在对应芯片的 Mac 上准备 Python 3.12、CMake 和 Xcode 命令行工具，运行 `npm ci` 后执行 `npm run dist:mac`。构建会准备本机转写、翻译和字幕识别组件，再生成 `release/` 目录内的 `.dmg`。GitHub Actions 分别在 Apple Silicon 和 Intel 环境中构建与验证。
 
 </details>
 

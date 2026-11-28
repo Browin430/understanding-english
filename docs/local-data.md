@@ -1,6 +1,6 @@
 # 本地数据与统计规则
 
-适用于 Windows 0.5.0 起。应用不再连接公网服务器：账号资料、收藏、复习计划和学习记录全部保存在本机的应用数据目录（`%APPDATA%\lingualoop`）。
+适用于 Windows 0.5.0 起及 macOS 版。个人资料、收藏、复习计划和学习记录保存在本机。Windows 应用数据目录为 `%APPDATA%\lingualoop`，macOS 为 `~/Library/Application Support/lingualoop`。
 
 ## 文件
 
