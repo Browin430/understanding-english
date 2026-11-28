@@ -29,7 +29,7 @@
 
 - **Windows** · 下载后双击 `.exe`。Gitee 助手会从 Gitee 下载并校验完整安装包。
 - **Mac M 芯片** · 点击链接直接下载。用 Gitee 时，打开下载的 `.dmg`，双击「安装听懂口语」，再点「下载并打开安装包」。用 GitHub 时，直接打开下载的完整 `.dmg`。最后把「听懂口语」拖到「应用程序」。[Gitee 下载专区](https://gitee.com/browin430/understanding-english-downloads)
-- Mac 安装包目前尚未完成 Apple 公证。首次打开若出现验证提示，请先核对下载来源和发行页校验值，再按 [Apple 官方说明](https://support.apple.com/zh-cn/102445)操作。[Windows 发行说明](https://gitee.com/browin430/understanding-english/releases/tag/v0.5.19) · [macOS 发行说明](https://gitee.com/browin430/understanding-english/releases/tag/v0.5.19-mac)
+- **Mac 提示「Apple 无法检查是不是包含恶意软件」** · 当前版本尚未完成 Apple 公证。确认文件来自上述下载链接，并与发行页的校验值一致后，先尝试打开 App，再到「系统设置 → 隐私与安全性」底部，点这个 App 对应的「仍要打开」，然后确认。使用 Gitee 安装助手时，提示可能先出现在「安装听懂口语」，也可能出现在安装后的「听懂口语」。[Apple 官方说明](https://support.apple.com/zh-cn/102445) · [macOS 发行说明和 SHA-256](https://gitee.com/browin430/understanding-english/releases/tag/v0.5.19-mac) · [Windows 发行说明](https://gitee.com/browin430/understanding-english/releases/tag/v0.5.19)
 
 <a href="docs/images/dictation.jpg">
   <img src="docs/images/dictation.jpg" width="100%" alt="听懂口语的完整练习界面，左边是视频，右边是听写框、正确答案和中文释义">
