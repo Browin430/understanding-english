@@ -1,0 +1,77 @@
+import hashlib
+import shutil
+import subprocess
+import sys
+import urllib.request
+import venv
+from pathlib import Path
+from zipfile import ZipFile
+
+
+ROOT = Path(__file__).resolve().parents[1]
+CACHE = ROOT / ".cache"
+DESTINATION = ROOT / "resources" / "bin" / "translation"
+WORKER = Path(__file__).with_name("lingua-translate.py")
+MODEL_URL = "https://argos-net.com/v1/translate-en_zh-1_9.argosmodel"
+MODEL_HASH = "433e7c4f034d87fbe2353161e05f18646d7999452f801a4e1f0378522b9850ab"
+DEPENDENCIES = ("ctranslate2==4.7.2", "sentencepiece==0.2.1", "pyinstaller==6.17.0")
+
+
+def check_hash(file):
+    if not file.is_file():
+        return False
+    with file.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest() == MODEL_HASH
+
+
+def model_archive():
+    archive = CACHE / "translation-model" / "en_zh.argosmodel"
+    if check_hash(archive):
+        return archive
+    archive.parent.mkdir(parents=True, exist_ok=True)
+    temporary = archive.with_suffix(".download")
+    with urllib.request.urlopen(MODEL_URL, timeout=35) as source, temporary.open("wb") as target:
+        shutil.copyfileobj(source, target)
+    if not check_hash(temporary):
+        raise ValueError("Translation model checksum verification failed.")
+    temporary.replace(archive)
+    return archive
+
+
+def main():
+    stamp = DESTINATION / "build.sha256"
+    fingerprint = hashlib.sha256(WORKER.read_bytes() + Path(__file__).read_bytes()).hexdigest()
+    if (stamp.is_file() and stamp.read_text() == fingerprint and
+            (DESTINATION / "lingua-translate.exe").is_file() and
+            (DESTINATION / "en-zh" / "model" / "model.bin").is_file()):
+        return
+    archive = model_archive()
+    environment = CACHE / "translator-env"
+    python = environment / "Scripts" / "python.exe"
+    if not python.is_file():
+        venv.create(environment, with_pip=True)
+    subprocess.run([python, "-m", "pip", "install", "--disable-pip-version-check",
+                    "--only-binary=:all:", *DEPENDENCIES], check=True)
+    build = CACHE / "translator-build"
+    build.mkdir(parents=True, exist_ok=True)
+    subprocess.run([
+        python, "-m", "PyInstaller", "--noconfirm", "--onedir", "--name", "lingua-translate",
+        "--collect-binaries", "ctranslate2", "--copy-metadata", "ctranslate2",
+        "--copy-metadata", "sentencepiece", "--copy-metadata", "numpy",
+        "--distpath", build / "dist", "--workpath", build / "work", "--specpath", build, WORKER,
+    ], check=True)
+    shutil.copytree(build / "dist" / "lingua-translate", DESTINATION, dirs_exist_ok=True)
+    with ZipFile(archive) as model:
+        for name in ("model/model.bin", "model/config.json", "model/shared_vocabulary.json",
+                     "sentencepiece.model", "README.md", "metadata.json"):
+            destination = DESTINATION / "en-zh" / name
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            with model.open("translate-en_zh-1_9/" + name) as source, destination.open("wb") as target:
+                shutil.copyfileobj(source, target)
+    stamp.write_text(fingerprint)
+
+
+if __name__ == "__main__":
+    if sys.platform != "win32":
+        raise SystemExit("The LinguaLoop Windows translator must be built on Windows.")
+    main()

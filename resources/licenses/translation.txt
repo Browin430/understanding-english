@@ -1,0 +1,11 @@
+Argos Translate English → Chinese model v1.9
+https://argos-net.com/v1/translate-en_zh-1_9.argosmodel
+
+Derived from OPUS-MT by Jörg Tiedemann and Santhosh Thottingal,
+“OPUS-MT — Building open translation services for the World”, EAMT 2020.
+See the original model attribution included with the packaged model.
+https://aclanthology.org/2020.eamt-1.61/
+https://creativecommons.org/licenses/by/4.0/
+
+Inference uses CTranslate2 and SentencePiece. Their notices are included
+with the respective Python distribution metadata in the runtime bundle.
