@@ -1,21 +1,21 @@
-MIT License
+听懂口语源码参考许可
 
-Copyright (c) 2026 Browin430
+版权所有 (c) 2026 Browin430。保留未明确授予的权利。
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+适用范围
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+本许可适用于本仓库中以本许可发布、且由 Browin430 持有或有权许可的项目自有源码及相关技术文档。第三方库、模型、视频和其他素材遵循各自的许可与权利归属。此前以 MIT 许可证发布的内容继续享有该许可证已经授予的权利。
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+允许的用途
+
+任何人都可以公开浏览源码，并为个人非商业学习或技术研究，在本地下载、复制、修改、构建和运行源码。保留的源码副本须附带版权声明和本许可。
+
+使用限制
+
+除平台条款或适用法律另有授权外，未经版权所有者事先书面许可，不得向第三方再发布本许可覆盖的源码、修改版本或据此制作的安装包，包括另建公开镜像、打包分发和对外提供构建产物。未经许可，也不得将本许可覆盖的源码用于商业产品、商业服务、销售或其他商业用途。
+
+GitHub、Gitee 提供的公开浏览、克隆和站内 Fork 等功能继续适用各平台的条款。本许可不限制适用法律赋予的权利。
+
+免责声明
+
+源码按现状提供。在适用法律允许的范围内，版权所有者不提供明示或默示的保证，也不对使用源码导致的损失承担责任。

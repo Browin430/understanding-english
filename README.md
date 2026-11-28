@@ -10,7 +10,7 @@
 
 <p align="center">
   <strong><a href="https://gitee.com/browin430/understanding-english/releases/download/v0.5.19/LinguaLoop-Setup-Gitee.exe">⬇ 下载 Windows 安装助手（Gitee）</a></strong> ·
-  <strong><a href="https://github.com/Browin430/-/releases/download/v0.5.19/LinguaLoop-Setup-0.5.19.exe">⬇ 下载 Windows 完整安装包（GitHub）</a></strong> ·
+  <strong><a href="https://github.com/Browin430/understanding-english/releases/download/v0.5.19/LinguaLoop-Setup-0.5.19.exe">⬇ 下载 Windows 完整安装包（GitHub）</a></strong> ·
   <a href="https://gitee.com/browin430/understanding-english/releases/tag/v0.5.19">v0.5.19 发行说明</a>
 </p>
 
@@ -103,7 +103,7 @@
 
 环境为 Windows、Node.js 24 和 npm。打包或准备翻译模型也需要 Python 3.12。桌面应用基于 Electron、React 和 TypeScript。
 
-项目自有源码采用 [MIT 许可证](LICENSE)。第三方依赖、模型及示例视频和图片遵循各自的许可与权利归属。[Gitee 源码仓库](https://gitee.com/browin430/understanding-english) · [GitHub 源码仓库](https://github.com/Browin430/-)
+项目自有源码公开供个人非商业学习和技术参考。未经授权，禁止将本许可覆盖的源码或改版再发布、打包分发或用于商业用途。此前已按 MIT 许可发布的内容继续适用已经授予的权利。第三方依赖、模型和素材遵循各自的许可与权利归属。[源码参考许可](LICENSE) · [Gitee 源码仓库](https://gitee.com/browin430/understanding-english) · [GitHub 源码仓库](https://github.com/Browin430/understanding-english)
 
 ```powershell
 git clone https://gitee.com/browin430/understanding-english.git lingualoop
@@ -138,7 +138,7 @@ npm run dist
 
 </details>
 
-[短语收藏说明](docs/phrase-collection.md) · [反馈问题](https://github.com/Browin430/-/issues)
+[短语收藏说明](docs/phrase-collection.md) · [反馈问题](https://github.com/Browin430/understanding-english/issues)
 
 ## 🎬 演示视频
 
@@ -146,6 +146,6 @@ npm run dist
 
 **1 分 14 秒 · 1080p** · 从导入完整视频，到逐句听写、重听、收藏和手机复习。
 
-[Gitee 下载 MP4](https://gitee.com/browin430/understanding-english/releases/download/v0.5.19/lingualoop-demo.mp4) · [GitHub 打开或下载 MP4](https://raw.githubusercontent.com/Browin430/-/main/docs/media/lingualoop-demo.mp4)
+[Gitee 下载 MP4](https://gitee.com/browin430/understanding-english/releases/download/v0.5.19/lingualoop-demo.mp4) · [GitHub 打开或下载 MP4](https://raw.githubusercontent.com/Browin430/understanding-english/main/docs/media/lingualoop-demo.mp4)
 
 配乐为 Kevin MacLeod 的《Life of Riley》，已节选和混音。[配乐来源](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400054) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
