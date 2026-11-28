@@ -1,0 +1,17 @@
+macOS bundled media tools
+
+FFmpeg / FFprobe 6.1.1, distributed by the ffmpeg-static project:
+https://github.com/eugeneware/ffmpeg-static/releases/tag/b6.1.1
+https://github.com/eugeneware/ffmpeg-static/tree/b6.1.1
+Upstream sources: https://ffmpeg.org/releases/ffmpeg-6.1.1.tar.xz
+The exact build, architecture-specific notices and configuration are available
+from the release above, and ffmpeg -version prints the compiled configuration.
+
+yt-dlp 2026.11.23, macOS standalone binary:
+https://github.com/yt-dlp/yt-dlp/releases/tag/2026.11.23
+https://github.com/yt-dlp/yt-dlp/tree/2026.11.23
+The release includes the yt-dlp license and notices for bundled components.
+
+whisper.cpp v1.8.4:
+https://github.com/ggml-org/whisper.cpp/tree/v1.8.4
+See whisper.txt for the model and upstream license.

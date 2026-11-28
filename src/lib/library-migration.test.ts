@@ -1,4 +1,4 @@
-import { mkdtemp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { mkdtemp, mkdir, readFile, readdir, realpath, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createRequire } from 'node:module';
@@ -10,7 +10,7 @@ let source: string;
 let target: string;
 
 beforeEach(async () => {
-  workspace = await mkdtemp(join(tmpdir(), 'lingualoop-migration-test-'));
+  workspace = await realpath(await mkdtemp(join(tmpdir(), 'lingualoop-migration-test-')));
   source = join(workspace, 'old');
   target = join(workspace, 'new');
   await mkdir(join(source, 'course'), { recursive: true });

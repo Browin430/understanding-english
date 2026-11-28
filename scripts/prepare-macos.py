@@ -62,17 +62,20 @@ def main():
     fetch(f"https://huggingface.co/ggerganov/whisper.cpp/resolve/f281eb4/{MODEL}?download=1",
           whisper / MODEL, CHECKSUMS[MODEL])
 
-    tree = CACHE / "whisper-macos"
-    if not tree.exists():
-        run("git", "clone", "--depth", "1", "--branch", "v1.8.4", "https://github.com/ggml-org/whisper.cpp", tree)
-    if subprocess.check_output(["git", "-C", tree, "rev-parse", "HEAD"], text=True).strip() != WHISPER:
-        raise RuntimeError("Unexpected whisper.cpp revision")
-    build = CACHE / f"whisper-darwin-{arch}"
-    run("cmake", "-S", tree, "-B", build, "-DCMAKE_BUILD_TYPE=Release", "-DBUILD_SHARED_LIBS=OFF",
-        "-DGGML_METAL=OFF", "-DGGML_OPENMP=OFF", "-DGGML_NATIVE=OFF",
-        "-DWHISPER_BUILD_TESTS=OFF", "-DWHISPER_BUILD_EXAMPLES=ON")
-    run("cmake", "--build", build, "--target", "whisper-cli", "--parallel", "3")
-    shutil.copy2(build / "bin/whisper-cli", whisper / "whisper-cli")
+    revision = whisper / "build-revision.txt"
+    if not (whisper / "whisper-cli").is_file() or not revision.is_file() or revision.read_text() != WHISPER:
+        tree = CACHE / "whisper-macos"
+        if not tree.exists():
+            run("git", "clone", "--depth", "1", "--branch", "v1.8.4", "https://github.com/ggml-org/whisper.cpp", tree)
+        if subprocess.check_output(["git", "-C", tree, "rev-parse", "HEAD"], text=True).strip() != WHISPER:
+            raise RuntimeError("Unexpected whisper.cpp revision")
+        build = CACHE / f"whisper-darwin-{arch}"
+        run("cmake", "-S", tree, "-B", build, "-DCMAKE_BUILD_TYPE=Release", "-DBUILD_SHARED_LIBS=OFF",
+            "-DGGML_METAL=OFF", "-DGGML_OPENMP=OFF", "-DGGML_NATIVE=OFF",
+            "-DWHISPER_BUILD_TESTS=OFF", "-DWHISPER_BUILD_EXAMPLES=ON")
+        run("cmake", "--build", build, "--target", "whisper-cli", "--parallel", "3")
+        shutil.copy2(build / "bin/whisper-cli", whisper / "whisper-cli")
+        revision.write_text(WHISPER)
     run("xcrun", "swiftc", "-O", "-target", f"{platform.machine()}-apple-macosx13.0",
         ROOT / "scripts/caption-ocr.swift", "-o", target / "caption-ocr")
     run(sys.executable, ROOT / "scripts/prepare-translation.py", arch)
