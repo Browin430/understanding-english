@@ -11,7 +11,7 @@ for arch in arm64 x86_64; do
   xcrun swiftc -O -swift-version 5 -target "$arch-apple-macosx13.0" scripts/mac-installer.swift -o "$workspace/$arch"
 done
 lipo -create "$workspace/arm64" "$workspace/x86_64" -output "$app/Contents/MacOS/LinguaLoopInstaller"
-lipo -verify_arch arm64 x86_64 "$app/Contents/MacOS/LinguaLoopInstaller"
+lipo "$app/Contents/MacOS/LinguaLoopInstaller" -verify_arch arm64 x86_64
 
 cp scripts/mac-install-downloads.json "$app/Contents/Resources/downloads.json"
 for size in 16 32 128 256 512; do
