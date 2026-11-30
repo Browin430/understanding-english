@@ -1,6 +1,6 @@
 {
   "name": "lingualoop",
-  "version": "0.5.19",
+  "version": "0.5.20",
   "private": true,
   "type": "module",
   "description": "A desktop listening and dictation trainer powered by real-world videos.",
@@ -40,8 +40,8 @@
   },
   "build": {
     "appId": "com.lingualoop.desktop",
-    "productName": "听懂口语",
-    "artifactName": "听懂口语-Setup-${version}.${ext}",
+    "productName": "Understand English",
+    "artifactName": "Understand-English-Setup-${version}.${ext}",
     "directories": {
       "output": "release"
     },
@@ -79,7 +79,7 @@
       "target": [
         "nsis"
       ],
-      "executableName": "LinguaLoop"
+      "executableName": "Understand English"
     },
     "nsis": {
       "installerIcon": "resources/icons/listen-english.ico",

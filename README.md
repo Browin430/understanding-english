@@ -9,9 +9,9 @@
 <p align="center">Windows 电脑端 · 免费无广告 · 学习数据保存在本机</p>
 
 <p align="center">
-  <strong><a href="https://gitee.com/browin430/understanding-english/releases/download/v0.5.19/LinguaLoop-Setup-Gitee.exe">⬇ 下载 Windows 安装助手（Gitee）</a></strong> ·
-  <strong><a href="https://github.com/Browin430/understanding-english/releases/download/v0.5.19/LinguaLoop-Setup-0.5.19.exe">⬇ 下载 Windows 完整安装包（GitHub）</a></strong> ·
-  <a href="https://gitee.com/browin430/understanding-english/releases/tag/v0.5.19">v0.5.19 发行说明</a>
+  <strong><a href="https://gitee.com/browin430/understanding-english-windows/releases/download/v0.5.20/Understand-English-Setup-Gitee.exe">⬇ 下载 Windows 安装助手（Gitee）</a></strong> ·
+  <strong><a href="https://github.com/Browin430/understanding-english/releases/download/v0.5.20/Understand-English-Setup-0.5.20.exe">⬇ 下载 Windows 完整安装包（GitHub）</a></strong> ·
+  <a href="https://gitee.com/browin430/understanding-english-windows/releases/tag/v0.5.20">v0.5.20 发行说明</a>
 </p>
 
 <p align="center">

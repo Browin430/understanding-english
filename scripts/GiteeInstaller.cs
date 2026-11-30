@@ -4,27 +4,33 @@ using System.Drawing;
 using System.IO;
 using System.IO.Compression;
 using System.Net;
+using System.Reflection;
 using System.Security.Cryptography;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
+[assembly: AssemblyTitle("Understand English Gitee Installer")]
+[assembly: AssemblyProduct("Understand English")]
+[assembly: AssemblyVersion("0.5.20.0")]
+[assembly: AssemblyFileVersion("0.5.20.0")]
+
 // Gitee caps each release attachment at 100 MB. The launcher downloads the
 // pieces of the original installer and verifies the combined file before launch.
 internal static class GiteeInstaller
 {
-    private const string BaseUrl = "https://gitee.com/browin430/understanding-english/releases/download/v0.5.19/";
-    private const string ExpectedHash = "d4ca8a4aafcda913ca7937ef25400cf142a466e61dfb6d4a6261d754747d19ec";
-    private const long TotalBytes = 593454700;
+    private const string BaseUrl = "https://gitee.com/browin430/understanding-english-windows/releases/download/v0.5.20/";
+    private const string ExpectedHash = "b49061ec73c6850ce6e8194007110b39a9d2a6fbf8d4d1b9cf9bdfb953f5f36a";
+    private const long TotalBytes = 593202054;
     private const long PartBytes = 90L * 1024 * 1024;
     private const int Parts = 7;
-    private const string InstallerName = "LinguaLoop-Setup-0.5.19.exe";
+    private const string InstallerName = "Understand-English-Setup-0.5.20.exe";
 
     [STAThread]
     private static int Main(string[] args)
     {
         ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12;
-        string work = Path.Combine(Path.GetTempPath(), "LinguaLoop-Setup-" + Guid.NewGuid().ToString("N"));
+        string work = Path.Combine(Path.GetTempPath(), "Understand-English-Setup-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(work);
         try
         {
@@ -57,7 +63,7 @@ internal static class GiteeInstaller
             for (int part = 1; part <= Parts; part++)
             {
                 cancel.ThrowIfCancellationRequested();
-                string filename = String.Format("LinguaLoop-v0.5.19-Part-{0:00}.zip", part);
+                string filename = String.Format("Understand-English-v0.5.20-Part-{0:00}.zip", part);
                 bool remote = String.IsNullOrEmpty(localParts);
                 string archivePath = Path.Combine(remote ? Path.GetDirectoryName(installer) : localParts, filename);
                 long size = Math.Min(PartBytes, TotalBytes - (part - 1) * PartBytes);
@@ -95,7 +101,7 @@ internal static class GiteeInstaller
             try
             {
                 var request = (HttpWebRequest)WebRequest.Create(BaseUrl + name);
-                request.UserAgent = "LinguaLoop-Gitee-Installer/0.5.19";
+                request.UserAgent = "Understand-English-Gitee-Installer/0.5.20";
                 request.Timeout = 30000;
                 request.ReadWriteTimeout = 30000;
                 using (cancel.Register(request.Abort))
@@ -145,7 +151,7 @@ internal static class GiteeInstaller
 
         internal InstallerDialog(string installer)
         {
-            Text = "听懂口语 · Gitee 安装助手";
+            Text = "Understand English · Gitee 安装助手";
             Font = new Font("Microsoft YaHei UI", 10);
             ClientSize = new Size(470, 175);
             FormBorderStyle = FormBorderStyle.FixedDialog;
